@@ -14,17 +14,24 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+// el adapter hedha howa el mas2oul bech ya3ti kol Expert ligne mte3ou fel ListView
+
+
 public class ExpertAdapter extends ArrayAdapter<Expert> {
 
+    // n3addiw les experts lel ArrayAdapter na3mlou copie lel lista bech nbadlouha ba3d
     public ExpertAdapter(Context context, List<Expert> experts) {
         super(context, 0, new ArrayList<>(experts));
     }
 
+    // nbadlou contenu mta3 nafs el adapter ma na3mlouch instance jdida
     public void updateExperts(List<Expert> nouveauxExperts) {
         clear();
         addAll(nouveauxExperts);
         notifyDataSetChanged();
     }
+
+    // ViewHolder y7afedh les vues mta3 ligne bech ma n3awdouch findViewById kol mara
 
     private static class ViewHolder {
         ImageView imgIcone;
@@ -39,10 +46,14 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
     public View getView(int position, View convertView, ViewGroup parent) {
         ViewHolder holder;
 
+        // ken ligne mazelt ma t3amlitchh, nchargiw layout mte3ha
+
         if (convertView == null) {
             convertView = LayoutInflater.from(getContext())
                     .inflate(R.layout.item_expert, parent, false);
             holder = new ViewHolder();
+            // norbto les composants XML b les variables Java
+
             holder.imgIcone = convertView.findViewById(R.id.imgIconeExpert);
             holder.txtNom = convertView.findViewById(R.id.txtNomExpert);
             holder.txtSpecialite = convertView.findViewById(R.id.txtSpecialiteExpert);
@@ -51,9 +62,11 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
             holder.pastille = convertView.findViewById(R.id.viewPastille);
             convertView.setTag(holder);
         } else {
+            // ken Android 3andou ligne deja mawjoda, nesta3mlouha marra o5ra
+
             holder = (ViewHolder) convertView.getTag();
         }
-
+        // njibou l'expert elli yji fi position hedhi
         Expert expert = getItem(position);
         if (expert == null) return convertView;
 
@@ -70,6 +83,7 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
             holder.txtDisponibilite.setText("Indisponible");
         }
 
+        // nraj3ou style normal 9bal ma ntabbe9ou condition, Android ynajem ya3awed yesta3mel nafs ligne
         convertView.setBackgroundColor(Color.WHITE);
         holder.txtTarif.setTextColor(Color.DKGRAY);
         holder.txtTarif.setPaintFlags(

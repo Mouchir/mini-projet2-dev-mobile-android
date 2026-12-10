@@ -6,9 +6,14 @@ public class Expert {
     private double tarifHoraire;
     private String telephone;
     private String email;
+
+    // el coordonnées GPS mta3 el intervenant
+
     private double latitude;
     private double longitude;
     private boolean estDisponible;
+    // ID mta3 l'icone li bech tetafficha fel lista
+
     private int iconeResId;
 
     public Expert(String nom, String specialite, double tarifHoraire,
