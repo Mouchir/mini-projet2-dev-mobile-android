@@ -2,6 +2,7 @@ package com.example.mini_projet2_dev_mobile;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
@@ -65,6 +66,10 @@ public class DetailActivity extends Activity {
         txtCoordonnees.setText(String.format(Locale.US,
                 "Coordonnées GPS : %.5f, %.5f", latitude, longitude));
         txtDisponibilite.setText(estDisponible ? "Disponibilité : Disponible" : "Disponibilité : Indisponible");
+
+        txtDisponibilite.setTextColor(
+                estDisponible ? Color.rgb(46, 125, 50) : Color.RED
+        );
         txtRang.setText("Intervenant n°" + (position + 1) + " sur " + total);
 
         Button btnAppeler = findViewById(R.id.btnAppeler);
@@ -97,7 +102,7 @@ public class DetailActivity extends Activity {
                 + "Spécialité : " + specialite + "\n\n"
                 + "Merci de me communiquer vos disponibilités et le coût estimé.\n\n"
                 + "Cordialement,\n"
-                + "Votre Nom Prénom"; // Remplacer par votre nom et prénom complets.
+                + "Hassine Mouchir";
 
         Uri uri = Uri.parse("mailto:" + email
                 + "?subject=" + Uri.encode(objet)

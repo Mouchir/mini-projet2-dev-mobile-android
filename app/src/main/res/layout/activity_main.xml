@@ -6,6 +6,32 @@
     android:orientation="vertical"
     android:padding="16dp">
 
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="SOS Intervention"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#163A5F"
+        android:paddingTop="8dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Trouvez rapidement un spécialiste"
+        android:textSize="14sp"
+        android:textColor="#777777"
+        android:paddingBottom="12dp" />
+
+    <TextView
+        android:id="@+id/txtNombreExperts"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Résultats : 12"
+        android:textStyle="bold"
+        android:textSize="14sp"
+        android:paddingBottom="8dp" />
+
     <CheckBox
         android:id="@+id/checkDisponibles"
         android:layout_width="match_parent"

@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.CheckBox;
 import android.widget.ListView;
+import android.widget.TextView;
 
 import java.util.ArrayList;
 
@@ -14,6 +15,8 @@ public class MainActivity extends Activity {
     private ExpertAdapter adapter;
     private CheckBox checkDisponibles;
     private ListView listeExperts;
+
+    private TextView txtNombreExperts;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,6 +32,12 @@ public class MainActivity extends Activity {
         // instance wa7da mil adapteur tita3mil
         adapter = new ExpertAdapter(this, tousLesExperts);
         listeExperts.setAdapter(adapter);
+
+        txtNombreExperts = findViewById(R.id.txtNombreExperts);
+
+        txtNombreExperts.setText(
+                "Résultats : " + adapter.getCount()
+        );
 
         // Filtrage dynamique m3a 7ifadh 3la l'instance mta3 adapter
         checkDisponibles.setOnCheckedChangeListener((buttonView, isChecked) ->
@@ -69,6 +78,10 @@ public class MainActivity extends Activity {
 
         // n3awdo n7Ilo ladapteur li 3andna maghir manzido wa7id jdid
         adapter.updateExperts(resultat);
+
+        txtNombreExperts.setText(
+                "Résultats : " + adapter.getCount()
+        );
     }
 
     private ArrayList<Expert> creerListeExperts() {
